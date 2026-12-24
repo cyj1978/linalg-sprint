@@ -2,6 +2,9 @@
 
 手机优先的静态 Web 应用（SPA，原生 JS，无构建步骤），可一键部署到任意静态托管；附零依赖 Node 服务，用于本地/服务器运行并开启匿名云同步。
 
+> **在线访问（永久，GitHub Pages）：<https://cyj1978.github.io/linalg-sprint/>**
+> 仓库：<https://github.com/cyj1978/linalg-sprint> · 只做静态托管（云同步显示“仅本机”，可用 JSON 导出/导入迁移）· 首次打开后自动缓存，断网也能用（PWA）。
+
 ## 1. 内容与功能
 
 | 模块 | 说明 |
@@ -74,7 +77,7 @@ node server.mjs
 
 | 平台 | 类型 | 云同步 | 步骤 |
 |---|---|---|---|
-| GitHub Pages | 静态 | 否 | 新建仓库 → 把 `linalg-web` 目录内容推到 `main` 根目录 → Settings → Pages → Deploy from a branch → `main / (root)` → 访问 `https://<用户名>.github.io/<仓库>/`（`.nojekyll` 已包含） |
+| GitHub Pages | 静态 | 否 | 新建**公开**仓库（免费账号私有仓库不开 Pages，会 404）→ 把 `linalg-web` **目录里面的内容**（不是再套一层 `linalg-web/` 文件夹）推到 `main` 根目录 → Settings → Pages → Source 选 `Deploy from a branch` → `main / (root)` → 保存后等 30–90 秒构建 → 访问 `https://<用户名>.github.io/<仓库>/`（`.nojekyll` 已包含；构建期间先 404 属正常） |
 | Netlify | 静态 | 否 | 登录 Netlify → Add new site → Deploy manually，把整个 `linalg-web` 文件夹拖进去；或 `npx netlify deploy --prod --dir .`（`netlify.toml` 已配置） |
 | Vercel | 静态 | 否 | `npm i -g vercel && vercel --prod`（目录选 `linalg-web`，框架选 Other，无构建命令）或网页导入仓库 |
 | Cloudflare Pages | 静态 | 否 | 连接仓库，构建命令留空，输出目录 `/`（即 `linalg-web` 根） |
@@ -137,6 +140,9 @@ python tools/build_offline.py
 - 回退：重置进度在“更多 → 重置全部进度”；外观可随时切回；部署回退只需回滚静态文件或切换上一版本。
 
 ## 6. 常见问题
+
+**Q：GitHub Pages 部署后打开 404？**
+A：依次检查：① 仓库必须是 **Public**（免费账号的私有仓库不能开 Pages）；② 仓库根目录要直接看到 `index.html`，不能是 `linalg-web/index.html` 再套一层；③ Settings → Pages 的 Source 选 `Deploy from a branch`，分支 `main`、目录 `/ (root)`；④ 刚开启 Pages 或刚推送后要等 30–90 秒构建，期间先 404 属正常。⑤ 网址必须是 `https://<用户名>.github.io/<仓库名>/`（带仓库名）。
 
 **Q：为什么“更多”里显示“仅本机”？**
 A：当前是静态托管或直接双击打开，没有 `/api` 接口。用 `node server.mjs`、Docker 或 VPS 部署后自动出现同步码输入框。
