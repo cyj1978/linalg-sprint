@@ -1,0 +1,14 @@
+{
+  "name": "linalg-sprint-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "线代速刷：手机优先的线性代数期末刷题 + 智能组卷静态优先 Web 应用（含零依赖 Node 同步服务）",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

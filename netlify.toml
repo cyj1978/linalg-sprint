@@ -1,0 +1,14 @@
+# Netlify 纯静态部署：刷题/组卷/打印/导出全部可用；/api 不存在时云同步自动降级为本机模式
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300"

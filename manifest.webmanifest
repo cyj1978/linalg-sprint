@@ -1,0 +1,17 @@
+{
+  "name": "线代速刷 · 线性代数期末刷题与智能组卷",
+  "short_name": "线代速刷",
+  "description": "线性代数期末刷题与智能组卷：原卷原序、同考点变式、名校·教辅精选、考研拓展。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f3ec",
+  "theme_color": "#1c2a44",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,14 @@
+# Render 蓝图：静态页面 + Node 同步服务
+# 注意：Render 免费实例的文件系统是临时的，重启/重新部署后云同步数据可能丢失；
+# 需要持久同步请用 Docker/VPS 挂载卷，或给服务加磁盘（付费）。
+services:
+  - type: web
+    name: linalg-sprint
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node server.mjs
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
